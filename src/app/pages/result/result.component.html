@@ -1,0 +1,53 @@
+<section class="page-shell result-layout" *ngIf="result as data">
+  <div class="result-header">
+    <div>
+      <p class="eyebrow">Analysis result</p>
+      <h1>{{ data.response.ats_score}}% ATS score</h1>
+    </div>
+    <a routerLink="/" class="secondary-button">Home</a>
+  </div>
+
+  <div class="content-grid">
+    <article class="panel resume-panel">
+      <h2>Resume</h2>
+      <p class="file-name">{{ data.resume.name }}</p>
+      <iframe *ngIf="isPdfResume" [src]="data.safeResumeUrl" title="Resume preview"></iframe>
+      <div class="word-preview" *ngIf="!isPdfResume">
+        <p>Word resume selected. Browser preview is not available for DOC/DOCX files.</p>
+        <a [href]="data.resumeUrl" [download]="data.resume.name">Download resume</a>
+      </div>
+    </article>
+
+    <article class="panel jd-panel">
+      <h2>Job description</h2>
+
+      <div class="jd-content">
+        <p>{{ data.jobDescription }}</p>
+      </div>
+    </article>
+
+    <article class="panel response-panel">
+      <h2>API response</h2>
+      <div class="summary-box">
+        <span>ATS Score</span>
+        <strong>{{ data.response.ats_score }}%</strong>
+      </div>
+
+      <div class="response-lists">
+        <section>
+          <h3>Pros</h3>
+          <ul>
+            <li *ngFor="let pro of data.response.pros">{{ pro }}</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Cons</h3>
+          <ul>
+            <li *ngFor="let con of data.response.cons">{{ con }}</li>
+          </ul>
+        </section>
+      </div>
+
+    </article>
+  </div>
+</section>

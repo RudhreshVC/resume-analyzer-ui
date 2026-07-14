@@ -1,0 +1,27 @@
+<section class="page-shell form-layout">
+  <div class="intro-copy">
+    <p class="eyebrow">ATS match check</p>
+    <h1>Compare a resume with a job description</h1>
+    <p>Upload a resume, paste the job description, and submit it to your backend API for the ATS score, pros, and cons.</p>
+  </div>
+
+  <form class="panel analyzer-form" (ngSubmit)="submit()">
+    <div class="form-field">
+      <label class="field-label" for="resume">Upload resume</label>
+      <input id="resume" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" (change)="onFileSelected($event)">
+      <p class="field-help" *ngIf="selectedResume">Selected: {{ selectedResume.name }}</p>
+      <p class="error-text" *ngIf="fileError">{{ fileError }}</p>
+    </div>
+
+    <div class="form-field">
+      <label class="field-label" for="jobDescription">Job description</label>
+      <textarea id="jobDescription" name="jobDescription" rows="10" [(ngModel)]="jobDescription" placeholder="Paste the job description here"></textarea>
+    </div>
+
+    <p class="error-text" *ngIf="submitError">{{ submitError }}</p>
+
+    <button class="primary-button" type="submit" [disabled]="!canSubmit">
+      {{ isSubmitting ? 'Analyzing...' : 'Submit' }}
+    </button>
+  </form>
+</section>
